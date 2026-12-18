@@ -1217,6 +1217,14 @@ You can change how much is written using `--exit-write-before` and `--exit-write
 
 `--exit-write-before 3 --exit-write-after 3` outputs 6 lines.
 
+If an ordinary quit with `q` leaves stray characters at the prompt or only partly restores the screen, try disabling tcell's terminal capability negotiation for one invocation:
+
+```console
+TCELL_NEGOTIATE=disable ov README.md
+```
+
+This is a workaround for affected terminals, not the `--exit-write` feature above. Leaving the variable unset preserves automatic detection.
+
 ###  4.27. <a name='quit-if-one-screen'></a>Quit if one screen
 
 The `--quit-if-one-screen`, `-F` option allows the program to exit immediately if the content fits within one screen.
