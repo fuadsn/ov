@@ -1217,6 +1217,14 @@ You can change how much is written using `--exit-write-before` and `--exit-write
 
 `--exit-write-before 3 --exit-write-after 3` outputs 6 lines.
 
+If escape sequences remain visible after you quit with `q`, for example in an SSH session, try disabling terminal capability negotiation for that invocation:
+
+```console
+TCELL_NEGOTIATE=disable ov README.md
+```
+
+This is a workaround for terminal negotiation issues, not a change to `--exit-write`. It also skips automatic detection of some terminal capabilities, so leave it unset when the terminal works normally.
+
 ###  4.27. <a name='quit-if-one-screen'></a>Quit if one screen
 
 The `--quit-if-one-screen`, `-F` option allows the program to exit immediately if the content fits within one screen.
