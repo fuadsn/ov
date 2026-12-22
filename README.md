@@ -318,6 +318,19 @@ Used by other commands by setting the environment variable **PAGER**.
 export PAGER=ov
 ```
 
+If terminal escape sequences appear at the shell prompt or the screen is not
+restored correctly after quitting `ov`, try disabling Tcell's startup
+capability negotiation for that invocation:
+
+```console
+TCELL_NEGOTIATE=disable ov filename
+```
+
+This is a workaround for terminals that respond incorrectly to capability
+queries, including some SSH sessions (see [#1145](https://github.com/noborus/ov/issues/1145)).
+It may disable automatic detection of some terminal features, so leave
+negotiation enabled unless you encounter the problem.
+
 ##  4. <a name='usage'></a>Usage
 
 See the [ov site](https://noborus.github.io/ov/) for more use cases and examples.
